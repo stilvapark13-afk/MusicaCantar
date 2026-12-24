@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050907">
+<title>MUSICA CANTAR</title>
+<style>
+:root{--bg:#050907;--panel:#101914;--green:#20f45a;--muted:#9aaba0;--line:#203329}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5fff7;font-family:Arial,sans-serif}
+header{padding:18px 16px 12px;background:linear-gradient(135deg,#06130b,#102819);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#07150c;border:2px solid var(--green);display:grid;place-items:center;color:var(--green);font-size:25px;box-shadow:0 0 18px #18f65a55}
+h1{font-size:20px;margin:0;letter-spacing:.5px}h1 span{color:var(--green)}.tag{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1.5px}
+main{padding:15px 14px 100px;max-width:760px;margin:auto}.hero{padding:20px;border-radius:18px;background:radial-gradient(circle at 80% 20%,#15552a,#08150d 62%);border:1px solid #1b6633;margin-bottom:20px}
+.hero h2{font-size:25px;margin:0 0 7px}.hero p{color:#c1d4c7;font-size:13px;margin:0}.section{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.section h3{margin:0;font-size:17px}.section small{color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.song{background:var(--panel);border:1px solid var(--line);padding:11px;border-radius:14px;min-width:0}.cover{height:105px;border-radius:10px;background:linear-gradient(145deg,#073d1b,#102a4b 55%,#090d0b);display:grid;place-items:center;font-size:36px;color:var(--green);margin-bottom:9px}.song b{font-size:13px;display:block;line-height:1.3}.song small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.actions{display:flex;gap:7px;margin-top:9px}.btn{border:0;border-radius:20px;background:var(--green);color:#041008;padding:9px 13px;font-weight:bold}.btn.alt{background:#1b2b21;color:#eaffef;border:1px solid #31523b}.btn:active{opacity:.7}
+.player{margin-top:18px;background:#0d1711;border:1px solid var(--line);border-radius:18px;padding:14px}.screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.screen iframe{width:100%;height:100%;border:0}.now{font-weight:bold;margin:12px 0 4px}.sub{font-size:12px;color:var(--muted)}.controls{display:flex;justify-content:center;gap:12px;margin:13px 0}.control{width:43px;height:43px;border-radius:50%;border:1px solid #31523b;background:#14251a;color:white;font-size:17px}.control.main{background:var(--green);color:#041008;border:0;font-size:20px}.range{width:100%;accent-color:var(--green)}.row{display:flex;align-items:center;gap:10px}.row label{font-size:12px;color:var(--muted);min-width:50px}
+input,select{background:#101c14;color:white;border:1px solid #31523b;border-radius:10px;padding:11px;width:100%;outline:none} .field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}.hidden{display:none}.nav{position:fixed;bottom:0;left:0;right:0;background:#08110b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:4}.nav button{background:none;border:0;color:#9aaba0;font-size:10px;display:grid;gap:4px;justify-items:center}.nav button strong{font-size:20px}.nav button.active{color:var(--green)}
+.listitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.mini{width:42px;height:42px;border-radius:9px;background:#12351e;display:grid;place-items:center;color:var(--green)}.grow{flex:1;min-width:0}.grow b{font-size:13px}.grow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#193b24;padding:10px 14px;border-radius:20px;display:none;z-index:8;font-size:12px}
+</style></head><body>
+<header><div class="brand"><div class="logo">♫</div><div><h1>MUSICA <span>CANTAR</span></h1><div class="tag">MUSIC FOR A BETTER LIFE</div></div></div></header>
+<main>
+<section id="home">
+<div class="hero"><h2>Temukan musikmu.</h2><p>Dengarkan pilihan musik Musica Cantar dan STILVAPARK.</p></div>
+<div class="section"><h3>Lagu Terbaru</h3><small>V.01</small></div><div class="cards" id="homeSongs"></div>
+<div class="section"><h3>Lagu Populer</h3><small>STILVAPARK</small></div><div class="panel"><b>Jelajahi kanal STILVAPARK</b><p class="sub">Temukan rilisan dan video terbaru di kanal resmi.</p><button class="btn" onclick="openChannel()">Buka kanal</button></div>
+<div class="section"><h3>Pemutar Musik</h3><small>ONLINE</small></div><div class="player"><div class="screen" id="ytbox"><div style="height:100%;display:grid;place-items:center;color:#9aaba0;font-size:13px">Pilih lagu untuk mulai memutar</div></div><div class="now" id="nowTitle">Belum ada lagu dipilih</div><div class="sub">Musica Cantar • Pemutar YouTube resmi</div><div class="controls"><button class="control" onclick="prevSong()">⏮</button><button class="control main" onclick="togglePlay()">▶</button><button class="control" onclick="nextSong()">⏭</button></div><div class="row"><label>Volume</label><input class="range" type="range" min="0" max="100" value="80" oninput="setVol(this.value)"><button class="btn alt" onclick="mute()">🔊</button></div></div>
+</section>
+<section id="search" class="hidden"><div class="section"><h3>Pencarian</h3></div><input id="query" placeholder="Cari judul lagu atau artis..." oninput="searchSongs()"><div id="searchResults" class="panel sub">Ketik untuk mencari lagu dalam katalog.</div><div class="panel"><b>Kanal artis</b><p class="sub">STILVAPARK</p><button class="btn" onclick="openChannel()">Buka YouTube</button></div></section>
+<section id="playlist" class="hidden"><div class="section"><h3>Playlist Saya</h3></div><div class="panel"><div class="field"><label>Nama playlist baru</label><input id="plName" placeholder="Contoh: Lagu Favorit"></div><button class="btn" onclick="createPlaylist()">+ Buat playlist</button></div><div id="playlists" class="panel sub">Belum ada playlist.</div></section>
+<section id="favorites" class="hidden"><div class="section"><h3>Favorit</h3></div><div id="favoriteList" class="panel sub">Belum ada lagu favorit.</div></section>
+<section id="artist" class="hidden"><div class="hero"><div class="logo" style="width:70px;height:70px;font-size:38px">♫</div><h2 style="margin-top:12px">Musica Cantar</h2><p>Profil artis dan musik.</p></div><div class="panel"><b>Kanal YouTube</b><p class="sub">STILVAPARK</p><button class="btn" onclick="openChannel()">Kunjungi kanal</button></div></section>
+<section id="account" class="hidden"><div class="section"><h3>Akun pengguna</h3></div><div class="panel"><p class="sub">Akun demo tersimpan hanya di perangkat ini. Belum terhubung ke server autentikasi.</p><div class="field"><label>Nama</label><input id="userName" placeholder="Nama Anda"></div><div class="field"><label>Email</label><input id="userEmail" type="email" placeholder="email@contoh.com"></div><button class="btn" onclick="saveAccount()">Simpan profil</button><p id="accountStatus" class="sub"></p></div></section>
+<section id="equalizer" class="hidden"><div class="section"><h3>Equalizer</h3></div><div class="panel"><p class="sub">Pengaturan visual/preset. Efek equalizer belum diterapkan ke audio YouTube.</p><div class="field"><label>Preset</label><select id="preset"><option>Normal</option><option>Bass Boost</option><option>Pop</option><option>Rock</option><option>Jazz</option></select></div><div class="row" style="justify-content:space-between"><span class="sub">Bass</span><input class="range" type="range" min="0" max="100" value="50"></div><div class="row" style="justify-content:space-between"><span class="sub">Treble</span><input class="range" type="range" min="0" max="100" value="50"></div></div></section>
+</main>
+<nav class="nav">
+<button class="active" onclick="showTab('home',this)"><strong>⌂</strong>Beranda</button>
+<button onclick="showTab('search',this)"><strong>⌕</strong>Cari</button>
+<button onclick="showTab('playlist',this)"><strong>☷</strong>Playlist</button>
+<button onclick="showTab('favorites',this)"><strong>♡</strong>Favorit</button>
+<button onclick="showTab('account',this)"><strong>♙</strong>Akun</button>
+</nav><div class="toast" id="toast"></div>
+<script>
+const songs=[
+{id:"v-rx7ASy80k",title:"STILVAPARK — Lagu 01",artist:"Musica Cantar"},
+{id:"_oyzfRJCTHQ",title:"STILVAPARK — Lagu 02",artist:"Musica Cantar"},
+{id:"wTbYbSdhZ_8",title:"STILVAPARK — Lagu 03",artist:"Musica Cantar"}
+];
+let current=0,player=null,playing=false,muted=false;
+const $=id=>document.getElementById(id);
+function showTab(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function renderSongs(target){$(target).innerHTML=songs.map((s,i)=>`<div class="song"><div class="cover">♫</div><b>${s.title}</b><small>${s.artist}</small><div class="actions"><button class="btn" onclick="playSong(${i})">▶ Putar</button><button class="btn alt" onclick="favorite(${i})">♡</button></div></div>`).join('');}
+function playSong(i){current=(i+songs.length)%songs.length;$('nowTitle').textContent=songs[current].title;$('ytbox').innerHTML=`<iframe id="ytplayer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/${songs[current].id}?autoplay=1&enablejsapi=1&playsinline=1"></iframe>`;playing=true;toast('Memuat pemutar YouTube resmi');}
+function nextSong(){playSong(current+1)}function prevSong(){playSong(current-1)}
+function togglePlay(){if(!songs.length)return;if(! $('ytplayer')){playSong(current);return;}toast('Gunakan kontrol putar pada pemutar YouTube.');}
+function setVol(v){const f=$('ytplayer');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[Number(v)]}),'https://www.youtube-nocookie.com');}
+function mute(){muted=!muted;const f=$('ytplayer');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:muted?'mute':'unMute',args:[]}),'https://www.youtube-nocookie.com');toast(muted?'Suara dibisukan':'Suara aktif');}
+function favorite(i){let a=JSON.parse(localStorage.favs||'[]');if(!a.includes(i))a.push(i);else a=a.filter(x=>x!==i);localStorage.favs=JSON.stringify(a);renderFavorites();toast('Favorit diperbarui');}
+function renderFavorites(){let a=JSON.parse(localStorage.favs||'[]');$('favoriteList').innerHTML=a.length?a.map(i=>item(i)).join(''):'Belum ada lagu favorit.';}
+function item(i){return `<div class="listitem"><div class="mini">♫</div><div class="grow"><b>${songs[i].title}</b><small>${songs[i].artist}</small></div><button class="btn" onclick="playSong(${i})">▶</button></div>`}
+function searchSongs(){let q=$('query').value.toLowerCase();let found=songs.map((s,i)=>({s,i})).filter(x=>(x.s.title+x.s.artist).toLowerCase().includes(q));$('searchResults').innerHTML=found.length?found.map(x=>item(x.i)).join(''):'Tidak ditemukan di katalog awal.';}
+function createPlaylist(){let n=$('plName').value.trim();if(!n){toast('Masukkan nama playlist');return;}let a=JSON.parse(localStorage.playlists||'[]');a.push(n);localStorage.playlists=JSON.stringify(a);$('plName').value='';renderPlaylists();toast('Playlist dibuat');}
+function renderPlaylists(){let a=JSON.parse(localStorage.playlists||'[]');$('playlists').innerHTML=a.length?a.map(n=>`<div class="listitem"><div class="mini">☷</div><div class="grow"><b>${n}</b><small>Playlist pribadi</small></div></div>`).join(''):'Belum ada playlist.';}
+function saveAccount(){localStorage.userName=$('userName').value;localStorage.userEmail=$('userEmail').value;$('accountStatus').textContent='Profil demo disimpan di perangkat.';toast('Profil disimpan');}
+function openChannel(){location.href='https://www.youtube.com/@stilvapark';}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200);}
+renderSongs('homeSongs');renderFavorites();renderPlaylists();
+</script></body></html>
